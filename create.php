@@ -21,8 +21,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             ':email'    => $email
         ]);
 
-        header("Location: input.php");
-        exit;
+        redirect("input.php");
 
     } else {
         echo "All fields are required!";
