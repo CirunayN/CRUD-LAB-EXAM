@@ -1,58 +1,66 @@
 <?php
 require 'db.php';
 
-$stmt = $pdo->query("SELECT * FROM users ORDER BY id DESC");
+$stmt = $pdo->query("SELECT * FROM payroll ORDER BY id DESC");
 $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Users List</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>Payroll List</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-light">
+<body>
 
-<div class="container mt-5">
-    <div class="card shadow">
-        <div class="card-header bg-dark text-white">
-            <h4>Users List</h4>
-        </div>
-        <div class="card-body">
-            <a href="input.php" class="btn btn-primary mb-3">Add New</a>
-
-            <table class="table table-bordered table-striped">
-                <thead class="table-dark">
-                    <tr>
-                        <th>Id</th>
-                        <th>Username</th>
-                        <th>Password</th>
-                        <th>Email</th>
-                        <th width="150">Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php foreach ($rows as $row): ?>
-                        <tr>
-                            <td><?= htmlspecialchars($row['id']) ?></td>
-                            <td><?= $row['username'] ?></td>
-                            <td><?= $row['password'] ?></td>
-                            <td><?= $row['email'] ?></td>
-                            <td>
-                                <a href="update.php?id=<?= $row['id'] ?>" class="btn btn-warning btn-sm">Edit</a>
-                                <a href="delete.php?id=<?= $row['id'] ?>" 
-                                   class="btn btn-danger btn-sm"
-                                   onclick="return confirm('Delete this record?')">
-                                   Delete
-                                </a>
-                            </td>
-                        </tr>
-                    <?php endforeach; ?>
-                </tbody>
-            </table>
-
-        </div>
+<div class="container">
+    <div class="header">
+        <h2>Payroll System</h2>
     </div>
+    
+    <div class="mb-3">
+        <a href="input.php" class="btn btn-primary">Add New Employee</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Position</th>
+                <th>Rate per Day</th>
+                <th>Days Worked</th>
+                <th>Absences</th>
+                <th>Salary</th>
+                <th width="150">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php if (count($rows) > 0): ?>
+                <?php foreach ($rows as $row): ?>
+                    <tr>
+                        <td><?= htmlspecialchars($row['id']) ?></td>
+                        <td><?= htmlspecialchars($row['name']) ?></td>
+                        <td><?= htmlspecialchars($row['position']) ?></td>
+                        <td><?= htmlspecialchars($row['rate_per_day']) ?></td>
+                        <td><?= htmlspecialchars($row['days_worked']) ?></td>
+                        <td><?= htmlspecialchars($row['total_absences']) ?></td>
+                        <td><strong><?= htmlspecialchars($row['salary']) ?></strong></td>
+                        <td class="actions">
+                            <a href="update.php?id=<?= $row['id'] ?>" class="btn btn-warning">Edit</a>
+                            <a href="delete.php?id=<?= $row['id'] ?>" class="btn btn-danger">Delete</a>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+            <?php else: ?>
+                <tr>
+                    <td colspan="8" style="text-align: center;">No existing payroll records.</td>
+                </tr>
+            <?php endif; ?>
+        </tbody>
+    </table>
+
 </div>
 
 </body>

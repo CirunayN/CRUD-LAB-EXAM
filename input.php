@@ -1,39 +1,52 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Create Users</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta charset="UTF-8">
+    <title>Add Employee Payroll</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-<body class="bg-light">
+<body>
 
-<div class="container mt-5">
-    <div class="card shadow">
-        <div class="card-header bg-primary text-white">
-            <h4>Create Users</h4>
-        </div>
-        <div class="card-body">
-            <form method="POST" action="create.php">
-                <div class="mb-3">
-                    <label class="form-label">Username</label>
-                    <input type="text" name="username" class="form-control" required>
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label">Password</label>
-                    <input type="text" name="password" class="form-control" required>
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label">Email</label>
-                    <input type="text" name="email" class="form-control" required>
-                </div>
-
-                <button type="submit" class="btn btn-success">Save</button>
-                <a href="view.php" class="btn btn-secondary">View User List</a>
-            </form>
-        </div>
+<div class="container" style="max-width: 500px;">
+    <div class="header">
+        <h2>Add Payroll Entry</h2>
     </div>
+    
+    <form method="POST" action="create.php">
+        <div class="form-group">
+            <label>Name</label>
+            <input type="text" name="name" required>
+        </div>
+
+        <div class="form-group">
+            <label>Position</label>
+            <select name="position" required>
+                <option value="">Select Position...</option>
+                <option value="Admin">Admin - 500/day</option>
+                <option value="Cashier">Cashier - 300/day</option>
+                <option value="Staff">Staff - 250/day</option>
+                <option value="Manager">Manager - 800/day</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Days Worked</label>
+            <input type="number" name="days_worked" value="0" min="0" required>
+        </div>
+
+        <div class="form-group">
+            <label>Total Absences</label>
+            <input type="number" name="total_absences" value="0" min="0" required>
+        </div>
+
+        <div class="mb-3" style="display:flex; justify-content:space-between; margin-top:20px;">
+            <button type="submit" class="btn btn-success">Save Record</button>
+            <a href="view.php" class="btn btn-secondary">Back</a>
+        </div>
+    </form>
 </div>
-</form>
+
+
+
 </body>
 </html>
